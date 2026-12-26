@@ -4,9 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NEKO-NET // CYBER PROXY</title>
-  <!-- Utopia (Ultraviolet) プロキシエンジン読み込み -->
-  <script src="uv/uv.bundle.js" defer></script>
-  <script src="uv/uv.config.js" defer></script>
+  <script src="/uv/uv.bundle.js" defer></script>
+  <script src="/uv/uv.config.js" defer></script>
   <style>
     @import url('https://googleapis.com');
 
@@ -340,3 +339,5 @@
     function updateClock() {
       const now = new Date();
       document.getElementById('clock').textContent = now.toTimeString().split(' ')[0];
+    }
+    setInterval(updateClock, 1000);
