@@ -1,76 +1,343 @@
-<!DOCTYPE HTML>
-<html>
+<!DOCTYPE html>
+<html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="description" content="An educational website full of school topics and academic resources. The perfect place for students to learn.">
-  <meta name="keywords" content="utopia, math, science, ela, social studies, school, study">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="language" content="English">
-  <meta name="author" content="Utopia">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Utopia">
-  <meta property="og:description" content="An educational website full of school topics and academic resources. The perfect place for students to learn.">
-  <meta property="og:image" content="/favicon.ico">
-  <title>Utopia</title>
-  <script async src="https://arc.io/widget.min.js#r3Hj6Ygj"></script>
-  <script src="https://kit.fontawesome.com/983251336b.js" crossorigin="anonymous"></script>
-  <link rel="icon" type="image/png" href="/favicon.ico">
-  <link href="/css/style.css" rel="stylesheet" type="text/css" />
-  <link href="/css/nav.css" rel="stylesheet" type="text/css" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,300,0,0" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono&display=swap" rel="stylesheet">
-  <script src="/js/all.js"></script>
-  <script>document.documentElement.style.backgroundColor = "#081d28";</script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RD0VC48YMW"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEKO-NET // CYBER PROXY</title>
+  <script src="/uv/uv.bundle.js" defer></script>
+  <script src="/uv/uv.config.js" defer></script>
+  <style>
+    @import url('https://googleapis.com');
 
-    gtag('config', 'G-RD0VC48YMW');
-  </script>
+    :root {
+      --bg-dark: #07080f;
+      --panel-bg: rgba(14, 18, 34, 0.75);
+      --neon-cyan: #00f3ff;
+      --neon-pink: #ff007f;
+      --neon-purple: #9d00ff;
+      --text-main: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Noto Sans JP', sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .cyber-grid {
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(0, 243, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 243, 255, 0.07) 1px, transparent 1px);
+      background-size: 40px 40px;
+      z-index: -2;
+    }
+
+    .cyber-glow {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(157,0,255,0.15) 0%, rgba(0,243,255,0.05) 50%, transparent 70%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 28px;
+      border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+      background: rgba(7, 8, 15, 0.85);
+      backdrop-filter: blur(10px);
+    }
+
+    .status-badge {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      color: var(--neon-cyan);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 1px;
+    }
+
+    .pulse-dot {
+      width: 8px; height: 8px;
+      background: var(--neon-cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--neon-cyan);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .controls { display: flex; gap: 12px; }
+
+    .cyber-btn {
+      background: transparent;
+      border: 1px solid var(--neon-cyan);
+      color: var(--neon-cyan);
+      padding: 6px 14px;
+      font-size: 12px;
+      font-family: 'Orbitron', 'Noto Sans JP', sans-serif;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .cyber-btn:hover {
+      background: var(--neon-cyan);
+      color: var(--bg-dark);
+      box-shadow: 0 0 15px var(--neon-cyan);
+    }
+
+    .cyber-btn.panic {
+      border-color: var(--neon-pink);
+      color: var(--neon-pink);
+    }
+
+    .cyber-btn.panic:hover {
+      background: var(--neon-pink);
+      color: #fff;
+      box-shadow: 0 0 15px var(--neon-pink);
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      gap: 28px;
+    }
+
+    .neko-logo-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .neko-svg {
+      width: 110px;
+      height: 110px;
+      filter: drop-shadow(0 0 12px rgba(0, 243, 255, 0.6));
+      animation: float 3.5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .brand-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: 4px;
+      background: linear-gradient(90deg, var(--neon-cyan), #fff, var(--neon-pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .search-wrapper { width: 100%; max-width: 640px; }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: var(--panel-bg);
+      border: 2px solid var(--neon-cyan);
+      border-radius: 50px;
+      padding: 6px 8px 6px 24px;
+      box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+      backdrop-filter: blur(12px);
+      transition: all 0.3s;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--neon-pink);
+      box-shadow: 0 0 25px rgba(255, 0, 127, 0.4);
+    }
+
+    .search-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-size: 16px;
+    }
+
+    .search-input::placeholder { color: rgba(226, 232, 240, 0.5); }
+
+    .go-btn {
+      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+      border: none;
+      color: #fff;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      padding: 12px 26px;
+      border-radius: 40px;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .go-btn:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 18px var(--neon-cyan);
+    }
+
+    .shortcuts {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 640px;
+    }
+
+    .shortcut-card {
+      background: var(--panel-bg);
+      border: 1px solid rgba(0, 243, 255, 0.3);
+      border-radius: 12px;
+      padding: 12px 20px;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      backdrop-filter: blur(8px);
+    }
+
+    .shortcut-card:hover {
+      border-color: var(--neon-pink);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(255, 0, 127, 0.3);
+      color: #fff;
+    }
+
+    #proxyContainer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      flex-direction: column;
+      z-index: 100;
+      background: #000;
+    }
+
+    .proxy-topbar {
+      background: #0b0e1a;
+      border-bottom: 1px solid var(--neon-cyan);
+      padding: 6px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    #proxyFrame {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #fff;
+    }
+
+    footer {
+      padding: 12px;
+      text-align: center;
+      font-size: 12px;
+      color: rgba(226, 232, 240, 0.5);
+      font-family: 'Orbitron', 'Noto Sans JP', sans-serif;
+    }
+  </style>
 </head>
-<body style="overflow:hidden;">
-  <iframe class="frame" src="/main.html" width="100%" height="100%" style="user-select:none;" frameborder="0">An error occured.</iframe>
-  
-  <!--<div class="tosMsg">By continuing to this site, you agree to the information stated here: <span id="openPopup" onclick="openPopup()">Open Popup</span><i class="fa-solid fa-xmark" id="closeTosMsg" onclick="openPopup()"></i></div>-->
-  
-  <div class="pageLoading">
-    <img src="/img/loading.png" height="15px" class="loading">
-    <span style="padding-left: 9px">Loading...</span>
-  </div>
-  <script src="/js/frame.js"></script>
-  
-  <div class="tosBkg">
-    <div class="tos">
-      By continuing to this site, you confirm to have read and agreed to the terms and conditions and our privacy policy, which are both linked below:<br>
-      <a href="t.html" target="_blank">Terms of Service</a><br>
-      <a href="p.html" target="_blank">Privacy Policy</a><br><br>
-      <input type="checkbox" id="acceptTerms" name="acceptTerms" value="Terms" onclick="selectedBox()">
-      <label for="acceptTerms" style="user-select:none">I confirm.</label><br>
-      <span class="err">You must select the checkbox above to continue.<br></span>
-      <div id="centerBtn">
-        <button class="btn" onclick="continueToSite()">Continue</button>
+<body>
+
+  <div class="cyber-grid"></div>
+  <div class="cyber-glow"></div>
+
+  <header>
+    <div class="status-badge">
+      <div class="pulse-dot"></div>
+      <span id="clock">00:00:00</span> // SYSTEM ONLINE
+    </div>
+    <div class="controls">
+      <button class="cyber-btn" onclick="cloakTab()" title="タブ名をWikipediaに偽装">📚 STUDY CLOAK</button>
+      <button class="cyber-btn panic" onclick="panicExit()" title="Escキーでも即座に退避">⚠ PANIC [ESC]</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="neko-logo-container">
+      <svg class="neko-svg" viewBox="0 0 120 120" fill="none" xmlns="http://w3.org">
+        <path d="M25 50 L20 15 L48 35 Q60 32 72 35 L100 15 L95 50 Q105 70 95 90 Q78 108 60 108 Q42 108 25 90 Q15 70 25 50 Z" 
+              fill="#0b0e1a" stroke="#00f3ff" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M28 42 L26 24 L42 36 Z" fill="#ff007f"/>
+        <path d="M92 42 L94 24 L78 36 Z" fill="#ff007f"/>
+        <path d="M32 58 L54 62 L50 72 L30 68 Z" fill="#00f3ff"/>
+        <path d="M88 58 L66 62 L70 72 L90 68 Z" fill="#00f3ff"/>
+        <line x1="35" y1="62" x2="48" y2="64" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+        <line x1="85" y1="62" x2="72" y2="64" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+        <polygon points="57,78 63,78 60,82" fill="#ff007f"/>
+        <path d="M52 86 Q56 90 60 85 Q64 90 68 86" stroke="#00f3ff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <line x1="12" y1="68" x2="26" y2="70" stroke="#ff007f" stroke-width="2"/>
+        <line x1="10" y1="78" x2="25" y2="78" stroke="#00f3ff" stroke-width="2"/>
+        <line x1="108" y1="68" x2="94" y2="70" stroke="#ff007f" stroke-width="2"/>
+        <line x1="110" y1="78" x2="95" y2="78" stroke="#00f3ff" stroke-width="2"/>
+      </svg>
+      <div class="brand-title">NEKO-NET</div>
+    </div>
+
+    <div class="search-wrapper">
+      <form class="search-box" id="proxyForm">
+        <input type="text" class="search-input" id="urlInput" placeholder="検索ワード または URL を入力 (例: YouTube, Poki...)" autocomplete="off">
+        <button type="submit" class="go-btn">ACCESS</button>
+      </form>
+    </div>
+
+    <div class="shortcuts">
+      <div class="shortcut-card" onclick="launchUrl('https://youtube.com')">▶ YouTube</div>
+      <div class="shortcut-card" onclick="launchUrl('https://poki.com')">🎮 Poki Games</div>
+      <div class="shortcut-card" onclick="launchUrl('https://google.com')">🔍 Google</div>
+      <div class="shortcut-card" onclick="launchUrl('https://wikipedia.org')">📚 Wikipedia</div>
+    </div>
+  </main>
+
+  <footer>
+    NEKO-NET CYBER INTERFACE // PRESS [ESC] FOR EMERGENCY EXIT
+  </footer>
+
+  <div id="proxyContainer">
+    <div class="proxy-topbar">
+      <span style="color: var(--neon-cyan); font-family: 'Orbitron', sans-serif;">🐾 NEKO-NET ACTIVE</span>
+      <div>
+        <button class="cyber-btn" style="padding: 2px 10px; margin-right: 6px;" onclick="closeProxy()">ホームに戻る</button>
+        <button class="cyber-btn panic" style="padding: 2px 10px;" onclick="panicExit()">PANIC [ESC]</button>
       </div>
     </div>
+    <iframe id="proxyFrame"></iframe>
   </div>
-  <script src="/js/tos.js"></script>
 
-  <div class="warning">
-    Click or press any key to hide this from your history.
-  </div>
-  
-  <script src="/js/changeSrc.js"></script>
-
-  <div class="facts">
-    <h1>Schoolwork: ELA, Science, History, Math, Literature, Social Studies, and Writing</h1>
-    <h2>School has many educational resources where you can learn, study, and gain knowledge.</h2>
-    <h3>Research historical events. Analyze scientific experiments. Explain the historical importance. Solve with the quadratic formula. Find the theme of the literature. Learn about George Washington in social studies. Write an essay about homework.</h3>
-  </div>
-</body>
-</html>
+  <script>
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('clock').textContent = now.toTimeString().split(' ')[0];
+    }
+    setInterval(updateClock, 1000);
